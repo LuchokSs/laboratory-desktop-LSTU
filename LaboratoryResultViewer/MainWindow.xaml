@@ -1,0 +1,88 @@
+﻿<Window x:Class="LaboratoryResultViewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LaboratoryResultViewer"
+        mc:Ignorable="d"
+        Title="Заказы" Height="450" Width="800" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32px"/>
+            <RowDefinition Height="32px"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border BorderBrush="Gray" BorderThickness="0 0 0 2">
+            <DockPanel Grid.Row="0" LastChildFill="False">
+                <Border DockPanel.Dock="Right" MinWidth="150px" BorderBrush="Gray" Margin="2px" Padding="7px 0px" BorderThickness="1" CornerRadius="4">
+                    <TextBlock x:Name="tbk_AccountName" HorizontalAlignment="Left" VerticalAlignment="Center">Гость</TextBlock>
+                </Border>
+                <Button Padding="7px 0px" Margin="2px" Background="Transparent" BorderBrush="Gray" Click="btn_CreateOrder_Click">Новый заказ</Button>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Row="1" VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" MinWidth="105"/>
+                <ColumnDefinition Width="Auto" MinWidth="120"/>
+                <ColumnDefinition Width="*" MinWidth="200"/>
+                <ColumnDefinition Width="Auto" MinWidth="140"/>
+                <ColumnDefinition Width="Auto" MinWidth="140"/>
+                <ColumnDefinition Width="20px" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Номер заказа" FontWeight="Bold" Margin="5"/>
+            <TextBlock Grid.Column="1" Text="Дата заказа" FontWeight="Bold" Margin="5"/>
+            <TextBlock Grid.Column="2" Text="Статус" FontWeight="Bold" Margin="5"/>
+            <TextBlock Grid.Column="3" Text="" FontWeight="Bold" Margin="5"/>
+        </Grid>
+        <ListBox Grid.Row="2" x:Name="lbx_Customs" HorizontalContentAlignment="Stretch">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Focusable" Value="False"/>
+                    <Setter Property="IsSelected" Value="False"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="Transparent"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" MinWidth="100"/>
+                            <ColumnDefinition Width="Auto" MinWidth="120"/>
+                            <ColumnDefinition MinWidth="200"/>
+                            <ColumnDefinition Width="Auto" MinWidth="140"/>
+                            <ColumnDefinition Width="Auto" MinWidth="140"/>
+                            <ColumnDefinition Width="2" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding Id}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding OrderDateString}"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Status}"/>
+                        <Button Grid.Column="3" Margin="12,0,12,0" Visibility="{Binding VisibileRecieveDate, Mode=OneWay}" Click="btn_ViewResult_Click">
+                            <Button.Tag>
+                                <Binding Path="."/>
+                            </Button.Tag>
+                            Результат
+                        </Button>
+                        <Button Grid.Column="4" Margin="12,0,12,0" IsEnabled="{Binding AllowRecieve}" Visibility="{Binding VisibileRecieve, Mode=OneWay}" Click="btn_Receive_Click">
+                            <Button.Tag>
+                                <Binding Path="."/>
+                            </Button.Tag>
+                            Принять заказ
+                        </Button>
+                        <Button Grid.Column="4" Margin="12,0,12,0" IsEnabled="{Binding AllowCancel}" Visibility="{Binding VisibileCancel, Mode=OneWay}" Click="btn_Cancel_Click">
+                            <Button.Tag>
+                                <Binding Path="."/>
+                            </Button.Tag>
+                            Отменить заказ
+                        </Button>
+                        <TextBlock Grid.Column="4" Text="{Binding ReceievedDateString}" Visibility="{Binding VisibileRecieveDate, Mode=OneWay}"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>

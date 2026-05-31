@@ -1,0 +1,256 @@
+﻿<Window x:Class="LaboratoryDesktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LaboratoryDesktop"
+        mc:Ignorable="d"
+        Title="Закупки" Height="450" Width="800" Loaded="Window_Loaded">
+    <Grid>
+        <TabControl x:Name="tbc" SelectionChanged="TabControl_SelectionChanged">
+            <TabItem x:Name="tbp_customs" Header="Закупки реагентов">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Height="30px">
+                        <Button x:Name="btn_AddCustom" Margin="1" Padding="2" Click="btn_AddCustom_Click">Добавить</Button>
+                        <DockPanel DockPanel.Dock="Right">
+                            <Button BorderBrush="Transparent" Background="Transparent" Width="20" Click="PaginationCustomsLeft_Click">&lt;</Button>
+                            <TextBlock x:Name="tbk_PaginationCustoms" VerticalAlignment="Center">1/1</TextBlock>
+                            <Button BorderBrush="Transparent" Background="Transparent" Width="20px" Click="PaginationCustomsRight_Click">&gt;</Button>
+                        </DockPanel>
+                        <TextBox x:Name="tbx_FilterCustoms" 
+                                 TextChanged="tbx_FilterCustoms_TextChanged"
+                                 AcceptsReturn="False"
+                                 VerticalContentAlignment="Center"
+                                 FontSize="16"></TextBox>
+                    </DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Height="30px" LastChildFill="False">
+                        <Button Click="btn_SaveCustoms_Click" Margin="1" Padding="2">Сохранить</Button>
+                        <Button Click="btn_DeleteCustoms_Click" Margin="1" Padding="2" Width="58">Обновить</Button>
+                        <Button x:Name="btn_Report" Click="btn_Report_Click" DockPanel.Dock="Right" Width="60px" Margin="1" Padding="2">Отчет</Button>
+                    </DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <Grid Margin="0,0,0,5" Background="LightGray">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" MinWidth="105"/>
+                                <ColumnDefinition Width="Auto" MinWidth="120"/>
+                                <ColumnDefinition Width="*" MinWidth="200"/>
+                                <ColumnDefinition Width="Auto" MinWidth="140"/>
+                                <ColumnDefinition Width="20px" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="Номер закупки" FontWeight="Bold" Margin="5"/>
+                            <TextBlock Grid.Column="1" Text="Дата закупки" FontWeight="Bold" Margin="5"/>
+                            <TextBlock Grid.Column="2" Text="Поставщик" FontWeight="Bold" Margin="5"/>
+                            <TextBlock Grid.Column="3" Text="Сумма" FontWeight="Bold" Margin="5"/>
+                        </Grid>
+
+                        <ListBox x:Name="lbx_Customs" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Focusable" Value="False"/>
+                                    <Setter Property="IsSelected" Value="False"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" MinWidth="105"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="120"/>
+                                            <ColumnDefinition Width="*" MinWidth="200"/>
+                                            <ColumnDefinition Width="Auto" MinWidth="140"/>
+                                            <ColumnDefinition Width="20px" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="{Binding Id}" Margin="5" />
+                                        <TextBox Grid.Column="1" 
+                                                 Text="{Binding PurchaseDateString}" 
+                                                 Margin="5" 
+                                                 MouseDoubleClick="TextBox_MouseDoubleClick"
+                                                 LostFocus="TextBox_LostFocus"
+                                                 IsReadOnly="True"
+                                                 BorderBrush="Transparent"
+                                                 Background="Transparent"/>
+                                        <TextBox Grid.Column="2" Text="{Binding Supplier}" Margin="5" 
+                                                 MouseDoubleClick="TextBox_MouseDoubleClick"
+                                                 LostFocus="TextBox_LostFocus"
+                                                 IsReadOnly="True"
+                                                 BorderBrush="Transparent"
+                                                 Background="Transparent"/>
+                                        <TextBox Grid.Column="3"
+                                                 Text="{Binding AmountString}" 
+                                                 Margin="5"
+                                                 LostFocus="TextBox_LostFocus"
+                                                 MouseDoubleClick="TextBox_MouseDoubleClick"
+                                                 IsReadOnly="True"
+                                                 BorderBrush="Transparent"
+                                                 Background="Transparent"/>
+                                        <Button Width="20px" Height="20px" Grid.Column="4" Content="X" Click="btn_RemoveCustom_Click">
+                                            <Button.Tag>
+                                                <Binding Path="."/>
+                                            </Button.Tag>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </DockPanel>
+            </TabItem>
+            <TabItem x:Name="tbp_reagentItems" Header="Реагенты в наличии">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Height="30px">
+                        <Button x:Name="btn_AddReagentItem" Margin="1" Padding="2" Click="btn_AddReagentItem_Click">Добавить</Button>
+                        <DockPanel DockPanel.Dock="Right">
+                            <Button BorderBrush="Transparent" Background="Transparent" Width="20" Click="PaginationReagentItemsLeft_Click">&lt;</Button>
+                            <TextBlock x:Name="tbk_PaginationReagentItems" VerticalAlignment="Center">1/1</TextBlock>
+                            <Button BorderBrush="Transparent" Background="Transparent" Width="20px" Click="PaginationReagentItemsRight_Click">&gt;</Button>
+                        </DockPanel>
+                        <TextBox x:Name="tbx_FilterReagentItems" 
+                                 TextChanged="tbx_FilterReagentItems_TextChanged"
+                                 AcceptsReturn="False"
+                                 VerticalContentAlignment="Center"
+                                 FontSize="16"></TextBox>
+                    </DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Height="30px" LastChildFill="False">
+                        <Button Click="btn_SaveReagentItems_Click" Margin="1" Padding="2">Сохранить</Button>
+                        <Button Click="btn_DeleteReagentItems_Click" Margin="1" Padding="2">Обновить</Button>
+                    </DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <Grid Margin="0,0,0,5" Background="LightGray">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="200"/>
+                                <ColumnDefinition Width="*" MinWidth="200"/>
+                                <ColumnDefinition Width="70px"/>
+                                <ColumnDefinition Width="20px" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="Закупка" FontWeight="Bold" Margin="5"/>
+                            <TextBlock Grid.Column="1" Text="Название реагента" FontWeight="Bold" Margin="5"/>
+                        </Grid>
+
+                        <ListBox x:Name="lbx_ReagentItems" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Focusable" Value="False"/>
+                                    <Setter Property="IsSelected" Value="False"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" MinWidth="200"/>
+                                            <ColumnDefinition Width="*" MinWidth="200"/>
+                                            <ColumnDefinition Width="70px"/>
+                                            <ColumnDefinition Width="20px" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="{Binding CustomString, Mode=OneWay}" Margin="5" 
+                                                 Background="Transparent"/>
+                                        <TextBlock Grid.Column="1"
+                                                 Text="{Binding ReagentString, Mode=OneWay}" 
+                                                 Margin="5"
+                                                 Background="Transparent"/>
+                                        <Button Height="20px" Margin="2,0,2,0" Grid.Column="2" Content="Изменить" Click="btn_EditReagentItem_Click">
+                                            <Button.Tag>
+                                                <Binding Path="."/>
+                                            </Button.Tag>
+                                        </Button>
+                                        <Button Width="20px" Height="20px" Grid.Column="3" Content="X" Click="btn_RemoveReagentItem_Click">
+                                            <Button.Tag>
+                                                <Binding Path="."/>
+                                            </Button.Tag>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </DockPanel>
+            </TabItem>
+            <TabItem x:Name="tbp_reagents" Header="Виды реагентов">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Height="30px">
+                        <Button x:Name="btn_AddReagent" Margin="1" Padding="2" Click="btn_AddReagent_Click">Добавить</Button>
+                        <DockPanel DockPanel.Dock="Right">
+                            <Button BorderBrush="Transparent" Background="Transparent" Width="20" Click="PaginationReagentsLeft_Click">&lt;</Button>
+                            <TextBlock x:Name="tbk_PaginationReagents" VerticalAlignment="Center">1/1</TextBlock>
+                            <Button BorderBrush="Transparent" Background="Transparent" Width="20px" Click="PaginationReagentsRight_Click">&gt;</Button>
+                        </DockPanel>
+                        <TextBox x:Name="tbx_FilterReagents" 
+                                 TextChanged="tbx_FilterReagents_TextChanged"
+                                 AcceptsReturn="False"
+                                 VerticalContentAlignment="Center"
+                                 FontSize="16"></TextBox>
+                    </DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Height="30px" LastChildFill="False">
+                        <Button Click="btn_SaveReagents_Click" Margin="1" Padding="2">Сохранить</Button>
+                        <Button Click="btn_DeleteReagents_Click" Margin="1" Padding="2">Обновить</Button>
+                    </DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <Grid Margin="0,0,0,5" Background="LightGray">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="200"/>
+                                <ColumnDefinition Width="20px" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="Название реагента" FontWeight="Bold" Margin="5"/>
+                        </Grid>
+
+                        <ListBox x:Name="lbx_Reagents" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Focusable" Value="False"/>
+                                    <Setter Property="IsSelected" Value="False"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" MinWidth="200"/>
+                                            <ColumnDefinition Width="20px" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBox Grid.Column="0" 
+                                                 Text="{Binding Name}" 
+                                                 Margin="5" 
+                                                 MouseDoubleClick="TextBox_MouseDoubleClick"
+                                                 LostFocus="TextBox_LostFocus"
+                                                 IsReadOnly="True"
+                                                 BorderBrush="Transparent"
+                                                 Background="Transparent"/>
+                                        <Button Width="20px" Height="20px" Grid.Column="1" Content="X" Click="btn_RemoveReagent_Click">
+                                            <Button.Tag>
+                                                <Binding Path="."/>
+                                            </Button.Tag>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

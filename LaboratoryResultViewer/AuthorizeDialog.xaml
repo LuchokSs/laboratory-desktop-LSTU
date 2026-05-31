@@ -1,0 +1,34 @@
+﻿<Window x:Class="LaboratoryResultViewer.AuthorizeDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LaboratoryResultViewer"
+        mc:Ignorable="d"
+        Title="Авторизация" Height="200" Width="400"  WindowStartupLocation="CenterScreen">
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32px"/>
+            <RowDefinition Height="64px"/>
+            <RowDefinition Height="32px"/>
+        </Grid.RowDefinitions>
+        <TextBlock HorizontalAlignment="Center" FontSize="18">
+            Введите учетные данные
+        </TextBlock>
+        <Grid Width="300" Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32px"/>
+                <RowDefinition Height="32px"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center">Имя</TextBlock>
+            <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center">Телефон</TextBlock>
+            <TextBox x:Name="tbx_Name" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">Александр</TextBox>
+            <TextBox x:Name="tbx_Phone" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center">89042982623</TextBox>
+        </Grid>
+        <Button Grid.Row="2" Height="20px" Width="120px" Click="Button_Click">ОК</Button>
+    </Grid>
+</Window>

@@ -1,0 +1,25 @@
+﻿<Window x:Class="LaboratoryDesktop.GenerateReportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LaboratoryDesktop"
+        mc:Ignorable="d"
+        Title="GenerateReportDialog" Height="150" Width="400">
+    <Grid>
+        <DockPanel LastChildFill="False">
+            <DockPanel DockPanel.Dock="Top" Margin="2" LastChildFill="False">
+                <TextBlock VerticalAlignment="Center" Margin="2">Начало промежутка</TextBlock>
+                <DatePicker x:Name="dtp_since" Width="250" DockPanel.Dock="Right"></DatePicker>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="2" LastChildFill="False">
+                <TextBlock VerticalAlignment="Center" Margin="2">Конец промежутка</TextBlock>
+                <DatePicker x:Name="dtp_until" Width="250" DockPanel.Dock="Right"></DatePicker>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Bottom" Margin="2" LastChildFill="False">
+                <Button Margin="2" DockPanel.Dock="Right" Width="60" Click="btn_Cancel_Click">Отмена</Button>
+                <Button Margin="2" DockPanel.Dock="Right" Width="60" Click="btn_Ok_Click">Ок</Button>
+            </DockPanel>
+        </DockPanel>
+    </Grid>
+</Window>
